@@ -40,14 +40,14 @@ export struct LatestMovieList {
           .width('100%')
 
           List() {
-            ForEach(item.Latest, (movie: Movie, index: number) => {
+            ForEach(item.Latest, (movie: Movie) => {
               ListItem() {
                 Column() {
                   MovieItem({ movie: movie, currentBreakpoint: this.currentBreakpoint })
                 }
               }
               .margin({ right: 16 })
-            }, (item: Movie, index: number) => index + JSON.stringify(item))
+            }, (movie: Movie) => movie.Id)
           }
           .listDirection(Axis.Horizontal)
           .scrollBarWidth(0)
